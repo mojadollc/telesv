@@ -57,7 +57,7 @@ module.exports = {
     {
       name: "telecentrix-worker",
       script: "node_modules/.bin/tsx",
-      args: "src/lib/notifications/worker.ts",
+      args: "--env-file=.env.production.local src/lib/notifications/worker.ts",
       cwd: "/var/www/telecentrix",
 
       // Single fork — worker uses Redis queues, not HTTP

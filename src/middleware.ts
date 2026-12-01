@@ -19,6 +19,7 @@ const PUBLIC_PATHS = [
   "/api/auth/verify-email",
   "/api/invitations/accept",
   "/api/contact",
+  "/api/health",
   "/api/events",
   "/api/jobs",
   "/api/solar/quote",
