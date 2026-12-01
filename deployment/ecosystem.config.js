@@ -27,7 +27,7 @@ module.exports = {
       // Do NOT put secrets here; PM2 logs are readable
       env: {
         NODE_ENV: "production",
-        PORT: 3000,
+        PORT: 3004,
       },
 
       // Memory guard — restart if process exceeds limit
