@@ -168,8 +168,8 @@ export default function TeamPage() {
                     </Badge>
                     <Badge variant="outline">{user.role.replace(/_/g, " ")}</Badge>
                     {user.emailVerified
-                      ? <CheckCircle2 className="w-4 h-4 text-emerald-500" title="Email verified" />
-                      : <XCircle className="w-4 h-4 text-amber-400" title="Email not verified" />}
+                      ? <CheckCircle2 className="w-4 h-4 text-emerald-500" aria-label="Email verified" />
+                      : <XCircle className="w-4 h-4 text-amber-400" aria-label="Email not verified" />}
                   </div>
                   {canUpdate && (
                     <button
