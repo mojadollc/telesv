@@ -8,9 +8,10 @@ import { ContactForm } from "@/components/website/contact-form";
 import { prisma } from "@/lib/prisma";
 import {
   ArrowRight, ChevronRight, Globe, Shield, Zap, Users,
-  Headphones, Sun, Star, Building2, Phone, Mail,
+  Headphones, Sun, Star, Building2, Mail,
   CheckCircle2, Calendar, MapPin,
 } from "lucide-react";
+import { HeroAnimated } from "@/components/website/hero-animated";
 
 export const metadata: Metadata = {
   title: "TELECENTRIX – Connecting Businesses. Empowering People.",
@@ -48,13 +49,6 @@ const serviceIcons: Record<string, any> = {
   "talent-recruitment": Star,
 };
 
-const defaultStats = [
-  { label: "Enterprise Clients", value: "200+" },
-  { label: "Countries Served", value: "15+" },
-  { label: "Agents Deployed", value: "1,000+" },
-  { label: "Uptime SLA", value: "99.9%" },
-];
-
 export default async function HomePage() {
   const { services, testimonials, events, jobs } = await getHomeData();
   const upcomingEvents = events.filter((e) => e.status === "PUBLISHED");
@@ -66,48 +60,7 @@ export default async function HomePage() {
       <main className="flex-1">
 
         {/* ── HERO ── */}
-        <section className="relative bg-brand-primary overflow-hidden">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-brand-secondary/40 via-transparent to-transparent" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_var(--tw-gradient-stops))] from-brand-accent/10 via-transparent to-transparent" />
-          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-24 md:py-36">
-            <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 bg-white/10 rounded-full px-4 py-1.5 text-white/80 text-sm mb-6">
-                <span className="w-2 h-2 rounded-full bg-brand-accent animate-pulse" />
-                International BPO & Business Solutions Platform
-              </div>
-              <h1 className="text-4xl md:text-6xl font-bold text-white leading-tight mb-6">
-                Connecting Businesses.<br />
-                <span className="text-brand-accent">Empowering People.</span>
-              </h1>
-              <p className="text-white/70 text-lg md:text-xl mb-10 max-w-2xl">
-                TELECENTRIX delivers world-class BPO services, solar energy solutions, talent recruitment, and enterprise technology — all from one integrated platform.
-              </p>
-              <div className="flex flex-wrap gap-4">
-                <Link href="/contact">
-                  <Button size="xl" variant="accent">
-                    Start a Partnership <ArrowRight className="w-5 h-5" />
-                  </Button>
-                </Link>
-                <Link href="/services">
-                  <Button size="xl" variant="outline" className="border-white/30 text-white hover:bg-white/10 hover:text-white">
-                    Explore Services
-                  </Button>
-                </Link>
-              </div>
-            </div>
-          </div>
-          {/* Stats bar */}
-          <div className="relative border-t border-white/10">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 grid grid-cols-2 md:grid-cols-4 gap-6">
-              {defaultStats.map((stat) => (
-                <div key={stat.label} className="text-center">
-                  <p className="text-2xl font-bold text-white">{stat.value}</p>
-                  <p className="text-white/50 text-sm mt-0.5">{stat.label}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        <HeroAnimated />
 
         {/* ── COMPANY INTRO ── */}
         <section className="py-20 bg-brand-bg">

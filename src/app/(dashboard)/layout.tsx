@@ -15,7 +15,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
       </div>
       <div className="md:pl-64 flex flex-col min-h-screen">
         <Topbar />
-        <main className="flex-1 p-6 pb-24 md:pb-6 animate-fade-in">
+        <main className="flex-1 p-4 pt-3 pb-24 md:pb-4 animate-fade-in">
           {children}
         </main>
       </div>
