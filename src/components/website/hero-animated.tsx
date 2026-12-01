@@ -58,7 +58,7 @@ export function HeroAnimated() {
   }, [displayed, deleting, wordIndex]);
 
   return (
-    <section className="relative bg-brand-primary overflow-hidden min-h-[88vh] flex flex-col">
+    <section className="relative bg-brand-primary overflow-hidden flex flex-col">
       {/* Animated gradient orbs */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-[-20%] right-[-10%] w-[600px] h-[600px] rounded-full bg-brand-secondary/20 blur-[120px] animate-pulse" style={{ animationDuration: "6s" }} />
@@ -95,7 +95,7 @@ export function HeroAnimated() {
 
       {/* Content */}
       <div
-        className="relative flex-1 flex flex-col justify-center max-w-7xl mx-auto px-4 sm:px-6 py-24 md:py-32 w-full"
+        className="relative flex-1 flex flex-col justify-center max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-16 w-full"
         style={{
           opacity: visible ? 1 : 0,
           transform: visible ? "translateY(0)" : "translateY(24px)",
