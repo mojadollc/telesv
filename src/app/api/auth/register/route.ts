@@ -103,7 +103,7 @@ export async function POST(req: NextRequest) {
 
   // Send verification email (non-blocking)
   sendVerificationEmail(normalizedEmail, name, verificationToken).catch((e) =>
-    logger.error("Failed to send verification email", e)
+    logger.error("Failed to send verification email", "register", e)
   );
 
   logger.info(`User registered: ${user.id} (${normalizedEmail})`);

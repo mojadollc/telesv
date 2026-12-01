@@ -39,7 +39,7 @@ export async function POST(req: NextRequest) {
     });
 
     sendPasswordResetEmail(email, user.name, token).catch((e) =>
-      logger.error("Failed to send password reset email", e)
+      logger.error("Failed to send password reset email", "forgot-password", e)
     );
   }
 

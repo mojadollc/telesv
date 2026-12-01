@@ -52,6 +52,6 @@ export async function POST(req: NextRequest) {
     }),
   ]);
 
-  logger.info("Password reset", { userId: reset.userId });
+  logger.info(`Password reset: ${reset.userId}`);
   return apiSuccess({ message: "Password reset successfully. You can now sign in." });
 }
