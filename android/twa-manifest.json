@@ -1,0 +1,55 @@
+{
+  "packageId": "com.telecntrx.app",
+  "host": "telecntrx.payroo.xyz",
+  "name": "Telecentrix",
+  "launcherName": "Telecentrix",
+  "display": "standalone",
+  "orientation": "default",
+  "themeColor": "#102B50",
+  "navigationColor": "#102B50",
+  "navigationColorDark": "#102B50",
+  "navigationDividerColor": "#102B50",
+  "navigationDividerColorDark": "#102B50",
+  "backgroundColor": "#102B50",
+  "enableNotifications": true,
+  "startUrl": "/dashboard?source=twa",
+  "iconUrl": "https://telecntrx.payroo.xyz/icons/icon-512.png",
+  "maskableIconUrl": "https://telecntrx.payroo.xyz/icons/icon-maskable-512.png",
+  "monochromeIconUrl": "https://telecntrx.payroo.xyz/icons/icon-monochrome.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./android-release.keystore",
+    "alias": "telecntrx"
+  },
+  "appVersionCode": 1,
+  "appVersionName": "1.0.0",
+  "shortcuts": [
+    {
+      "name": "Dashboard",
+      "shortName": "Home",
+      "url": "/dashboard?source=shortcut",
+      "icons": [{ "src": "https://telecntrx.payroo.xyz/icons/icon-96.png", "sizes": "96x96" }]
+    },
+    {
+      "name": "CRM",
+      "shortName": "CRM",
+      "url": "/dashboard/crm?source=shortcut",
+      "icons": [{ "src": "https://telecntrx.payroo.xyz/icons/icon-96.png", "sizes": "96x96" }]
+    }
+  ],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://telecntrx.payroo.xyz/manifest.json",
+  "fallbackType": "customtabs",
+  "features": {
+    "locationDelegation": { "enabled": false },
+    "playBilling": { "enabled": false }
+  },
+  "alphaDependencies": { "enabled": false },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://telecntrx.payroo.xyz/",
+  "minSdkVersion": 21,
+  "targetSdkVersion": 34,
+  "sdkVersion": 34
+}

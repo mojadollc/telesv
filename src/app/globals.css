@@ -1,0 +1,174 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 213 50% 16%;
+    --card: 0 0% 100%;
+    --card-foreground: 213 50% 16%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 213 50% 16%;
+    --primary: 213 67% 19%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 60% 45%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 210 30% 95%;
+    --muted-foreground: 215 20% 50%;
+    --accent: 205 75% 63%;
+    --accent-foreground: 213 50% 16%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 213 67% 19%;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-brand-bg text-foreground font-sans antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  .sidebar-link {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-150;
+  }
+  .sidebar-link-active {
+    @apply bg-brand-secondary text-white;
+  }
+  .sidebar-link-inactive {
+    @apply text-slate-300 hover:bg-white/10 hover:text-white;
+  }
+  .stat-card {
+    @apply bg-white rounded-xl border border-border p-5 shadow-sm hover:shadow-md transition-shadow;
+  }
+  .page-header {
+    @apply mb-6;
+  }
+  .page-title {
+    @apply text-2xl font-bold text-brand-primary;
+  }
+  .page-subtitle {
+    @apply text-sm text-muted-foreground mt-1;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { @apply bg-border rounded-full; }
+::-webkit-scrollbar-thumb:hover { @apply bg-muted-foreground; }
+
+/* ─── Mobile / PWA ─────────────────────────────────────────────────────────── */
+
+/* Safe area insets for notched devices (iPhone X+, Android cutouts) */
+.safe-top    { padding-top:    env(safe-area-inset-top); }
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+.safe-left   { padding-left:   env(safe-area-inset-left); }
+.safe-right  { padding-right:  env(safe-area-inset-right); }
+
+/* Bottom nav safe area */
+.mobile-nav-safe {
+  padding-bottom: calc(env(safe-area-inset-bottom) + 4rem);
+}
+
+/* Responsive table — stacks on mobile */
+@layer components {
+  .table-responsive {
+    @apply w-full overflow-x-auto -mx-0;
+  }
+  .table-responsive table {
+    @apply w-full text-sm;
+  }
+  /* Card-style rows on small screens */
+  @media (max-width: 640px) {
+    .table-card thead { @apply hidden; }
+    .table-card tbody tr {
+      @apply block border rounded-xl mb-3 p-4 bg-white shadow-sm;
+    }
+    .table-card tbody td {
+      @apply flex justify-between items-start py-1 border-0 text-sm;
+    }
+    .table-card tbody td::before {
+      content: attr(data-label);
+      @apply font-medium text-muted-foreground text-xs mr-3 shrink-0;
+    }
+  }
+
+  /* Touch-friendly form controls */
+  .input-mobile {
+    @apply h-12 text-base rounded-xl;
+  }
+  .btn-mobile {
+    @apply h-12 px-6 text-base rounded-xl;
+  }
+
+  /* Bottom sheet */
+  .bottom-sheet {
+    @apply fixed inset-x-0 bottom-0 z-50 bg-white rounded-t-2xl shadow-2xl
+           transform transition-transform duration-300;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .bottom-sheet-handle {
+    @apply w-10 h-1 bg-gray-300 rounded-full mx-auto mt-3 mb-4;
+  }
+
+  /* Mobile card grid */
+  .mobile-grid {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4;
+  }
+
+  /* Stat cards — 2 col on mobile */
+  .stat-grid {
+    @apply grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4;
+  }
+
+  /* Page padding — extra bottom on mobile for nav bar */
+  .page-content {
+    @apply pb-24 md:pb-6;
+  }
+
+  /* Sticky mobile header */
+  .mobile-header {
+    @apply sticky top-0 z-30 bg-white/95 backdrop-blur-sm border-b border-border px-4 py-3 md:hidden;
+  }
+
+  /* Horizontal scroll pills (filter chips) */
+  .filter-pills {
+    @apply flex gap-2 overflow-x-auto pb-1 -mx-4 px-4 scrollbar-none;
+  }
+  .filter-pill {
+    @apply shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border transition-colors;
+  }
+  .filter-pill-active {
+    @apply bg-brand-secondary text-white border-brand-secondary;
+  }
+  .filter-pill-inactive {
+    @apply bg-white text-muted-foreground border-border hover:border-brand-secondary;
+  }
+}
+
+/* Hide scrollbar utility */
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar { display: none; }
+
+/* Tap highlight removal for PWA feel */
+* { -webkit-tap-highlight-color: transparent; }
+
+/* Prevent text size adjustment on orientation change */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }

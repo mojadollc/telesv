@@ -1,0 +1,67 @@
+
+> telecentrix@1.0.0 test
+> vitest run --reporter=verbose
+
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90md:/telecntrix[39m
+
+ [32m✓[39m tests/unit/rbac.test.ts[2m > [22mcan()[2m > [22mSUPER_ADMIN can do everything
+ [32m✓[39m tests/unit/rbac.test.ts[2m > [22mcan()[2m > [22mAGENT cannot manage users
+ [32m✓[39m tests/unit/rbac.test.ts[2m > [22mcan()[2m > [22mAGENT can read campaigns
+ [32m✓[39m tests/unit/rbac.test.ts[2m > [22mcan()[2m > [22mHR_MANAGER can manage leaves
+ [32m✓[39m tests/unit/rbac.test.ts[2m > [22mcan()[2m > [22mSALES_REP cannot delete clients
+ [32m✓[39m tests/unit/rbac.test.ts[2m > [22mcan()[2m > [22mADMIN cannot access system:admin
+ [32m✓[39m tests/unit/rbac.test.ts[2m > [22mcanAll()[2m > [22mBDM can read and create clients
+ [32m✓[39m tests/unit/rbac.test.ts[2m > [22mcanAll()[2m > [22mAGENT cannot read and create clients
+ [32m✓[39m tests/unit/rbac.test.ts[2m > [22mcanAny()[2m > [22mRECRUITER can do at least one job action
+ [32m✓[39m tests/unit/rbac.test.ts[2m > [22misAdmin()[2m > [22mSUPER_ADMIN is admin
+ [32m✓[39m tests/unit/rbac.test.ts[2m > [22misAdmin()[2m > [22mADMIN is admin
+ [32m✓[39m tests/unit/rbac.test.ts[2m > [22misAdmin()[2m > [22mBDM is not admin
+ [32m✓[39m tests/unit/rbac.test.ts[2m > [22misAtLeast()[2m > [22mSUPER_ADMIN is at least ADMIN
+ [32m✓[39m tests/unit/rbac.test.ts[2m > [22misAtLeast()[2m > [22mAGENT is not at least BDM
+ [32m✓[39m tests/unit/rbac.test.ts[2m > [22misAtLeast()[2m > [22mOPS_MANAGER is at least TEAM_LEADER
+ [32m✓[39m tests/unit/rbac.test.ts[2m > [22misClientOrPartner()[2m > [22mCLIENT_ADMIN is client or partner
+ [32m✓[39m tests/unit/rbac.test.ts[2m > [22misClientOrPartner()[2m > [22mPARTNER_MEMBER is client or partner
+ [32m✓[39m tests/unit/rbac.test.ts[2m > [22misClientOrPartner()[2m > [22mBDM is not client or partner
+ [32m✓[39m tests/unit/rbac.test.ts[2m > [22mROLE_LEVEL[2m > [22mSUPER_ADMIN has highest level
+ [32m✓[39m tests/unit/rbac.test.ts[2m > [22mROLE_LEVEL[2m > [22mAGENT has lowest level
+ [32m✓[39m tests/unit/rbac.test.ts[2m > [22mROLE_LEVEL[2m > [22mprivilege escalation check works
+ [32m✓[39m tests/unit/rbac.test.ts[2m > [22mgetPermissions()[2m > [22mreturns permissions array for role
+ [32m✓[39m tests/unit/rbac.test.ts[2m > [22mgetPermissions()[2m > [22mSUPER_ADMIN has more permissions than AGENT
+ [32m✓[39m tests/unit/auth.test.ts[2m > [22mloginSchema[2m > [22maccepts valid credentials
+ [32m✓[39m tests/unit/auth.test.ts[2m > [22mloginSchema[2m > [22mrejects invalid email
+ [32m✓[39m tests/unit/auth.test.ts[2m > [22mloginSchema[2m > [22mrejects empty password
+ [32m✓[39m tests/unit/auth.test.ts[2m > [22mregisterSchema[2m > [22maccepts valid registration
+ [32m✓[39m tests/unit/auth.test.ts[2m > [22mregisterSchema[2m > [22mrejects short name
+ [32m✓[39m tests/unit/auth.test.ts[2m > [22mregisterSchema[2m > [22mrejects weak password — no uppercase
+ [32m✓[39m tests/unit/auth.test.ts[2m > [22mregisterSchema[2m > [22mrejects weak password — no number
+ [32m✓[39m tests/unit/auth.test.ts[2m > [22mregisterSchema[2m > [22mrejects weak password — no special char
+ [32m✓[39m tests/unit/auth.test.ts[2m > [22mregisterSchema[2m > [22maccepts optional inviteToken
+ [32m✓[39m tests/unit/auth.test.ts[2m > [22mforgotPasswordSchema[2m > [22maccepts valid email
+ [32m✓[39m tests/unit/auth.test.ts[2m > [22mforgotPasswordSchema[2m > [22mrejects invalid email
+ [32m✓[39m tests/unit/auth.test.ts[2m > [22mresetPasswordSchema[2m > [22maccepts matching passwords
+ [32m✓[39m tests/unit/auth.test.ts[2m > [22mresetPasswordSchema[2m > [22mrejects mismatched passwords
+ [32m✓[39m tests/unit/auth.test.ts[2m > [22mresetPasswordSchema[2m > [22mrejects missing token
+ [32m✓[39m tests/unit/auth.test.ts[2m > [22mchangePasswordSchema[2m > [22maccepts valid change
+ [32m✓[39m tests/unit/auth.test.ts[2m > [22mchangePasswordSchema[2m > [22mrejects mismatched confirm
+ [32m✓[39m tests/unit/auth.test.ts[2m > [22minviteUserSchema[2m > [22maccepts valid invite
+ [32m✓[39m tests/unit/auth.test.ts[2m > [22minviteUserSchema[2m > [22mrejects invalid role
+ [32m✓[39m tests/unit/auth.test.ts[2m > [22minviteUserSchema[2m > [22mrejects invalid email
+ [32m✓[39m tests/unit/utils.test.ts[2m > [22mcn[2m > [22mmerges class names
+ [32m✓[39m tests/unit/utils.test.ts[2m > [22mcn[2m > [22mhandles conditional classes
+ [32m✓[39m tests/unit/utils.test.ts[2m > [22mcn[2m > [22mdeduplicates tailwind classes
+ [32m✓[39m tests/unit/utils.test.ts[2m > [22mformatDate[2m > [22mformats a date string
+ [32m✓[39m tests/unit/utils.test.ts[2m > [22mformatCurrency[2m > [22mformats USD
+ [32m✓[39m tests/unit/utils.test.ts[2m > [22mformatCurrency[2m > [22mformats large amounts
+ [32m✓[39m tests/unit/utils.test.ts[2m > [22mslugify[2m > [22mconverts to lowercase with hyphens
+ [32m✓[39m tests/unit/utils.test.ts[2m > [22mslugify[2m > [22mremoves special characters
+ [32m✓[39m tests/unit/utils.test.ts[2m > [22mtruncate[2m > [22mtruncates long strings
+ [32m✓[39m tests/unit/utils.test.ts[2m > [22mtruncate[2m > [22mdoes not truncate short strings
+ [32m✓[39m tests/unit/utils.test.ts[2m > [22mgetInitials[2m > [22mreturns two initials
+ [32m✓[39m tests/unit/utils.test.ts[2m > [22mgetInitials[2m > [22mhandles single name
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m54 passed[39m[22m[90m (54)[39m
+[2m   Start at [22m 11:07:29
+[2m   Duration [22m 3.56s[2m (transform 225ms, setup 0ms, collect 378ms, tests 78ms, environment 1ms, prepare 1.67s)[22m
+

@@ -1,0 +1,12 @@
+src/app/(dashboard)/settings/team/page.tsx(171,76): error TS2322: Type '{ className: string; title: string; }' is not assignable to type 'IntrinsicAttributes & Omit<LucideProps, "ref"> & RefAttributes<SVGSVGElement>'.
+  Property 'title' does not exist on type 'IntrinsicAttributes & Omit<LucideProps, "ref"> & RefAttributes<SVGSVGElement>'.
+src/app/(dashboard)/settings/team/page.tsx(172,69): error TS2322: Type '{ className: string; title: string; }' is not assignable to type 'IntrinsicAttributes & Omit<LucideProps, "ref"> & RefAttributes<SVGSVGElement>'.
+  Property 'title' does not exist on type 'IntrinsicAttributes & Omit<LucideProps, "ref"> & RefAttributes<SVGSVGElement>'.
+src/app/api/auth/register/route.ts(109,34): error TS2345: Argument of type '{ userId: string; email: string; }' is not assignable to parameter of type 'string'.
+src/app/api/auth/reset-password/route.ts(55,33): error TS2345: Argument of type '{ userId: string; }' is not assignable to parameter of type 'string'.
+src/app/api/users/me/password/route.ts(39,35): error TS2345: Argument of type '{ userId: string; }' is not assignable to parameter of type 'string'.
+src/components/website/site-footer.tsx(36,28): error TS2339: Property 'social' does not exist on type 'Record<string, any> | {}'.
+  Property 'social' does not exist on type '{}'.
+src/components/website/site-footer.tsx(37,33): error TS2339: Property 'contact_info' does not exist on type 'Record<string, any> | {}'.
+  Property 'contact_info' does not exist on type '{}'.
+src/lib/email/mailer.ts(19,43): error TS2345: Argument of type '{ to: string; subject: string; }' is not assignable to parameter of type 'string'.
