@@ -24,46 +24,46 @@ const navGroups = [
   {
     label: "Business",
     items: [
-      { href: "/dashboard/crm", label: "CRM Overview", icon: Building2, permission: "leads:read" },
-      { href: "/dashboard/crm/leads", label: "Leads", icon: UserCheck, permission: "leads:read" },
-      { href: "/dashboard/crm/pipeline", label: "Pipeline", icon: Target, permission: "leads:read" },
+      { href: "/crm", label: "CRM Overview", icon: Building2, permission: "leads:read" },
+      { href: "/crm/leads", label: "Leads", icon: UserCheck, permission: "leads:read" },
+      { href: "/crm/pipeline", label: "Pipeline", icon: Target, permission: "leads:read" },
       { href: "/dashboard/portal", label: "Client Portal", icon: Network, permission: "org:manage" },
       { href: "/dashboard/services", label: "Services", icon: ShoppingBag, permission: "services:read" },
-      { href: "/dashboard/appointments", label: "Appointments", icon: Calendar, permission: "appointments:read" },
-      { href: "/dashboard/appointments/availability", label: "Availability", icon: Clock, permission: "appointments:update" },
+      { href: "/appointments", label: "Appointments", icon: Calendar, permission: "appointments:read" },
+      { href: "/appointments/availability", label: "Availability", icon: Clock, permission: "appointments:update" },
       { href: "/dashboard/events", label: "Events", icon: Zap, permission: "events:read" as const },
     ],
   },
   {
     label: "Operations",
     items: [
-      { href: "/dashboard/campaigns", label: "BPO Campaigns", icon: Headphones, permission: "campaigns:read" },
-      { href: "/dashboard/campaigns/agents", label: "Agents", icon: UserCheck, permission: "agents:read" as const },
-      { href: "/dashboard/campaigns/teams", label: "Teams", icon: Users, permission: "agents:read" as const },
-      { href: "/dashboard/campaigns/activities", label: "Activity Log", icon: Target, permission: "ops:activity:all" as const },
-      { href: "/dashboard/campaigns/escalations", label: "Escalations", icon: Zap, permission: "campaigns:read" },
-      { href: "/dashboard/campaigns/reports", label: "Ops Reports", icon: BarChart3, permission: "ops:reports" as const },
+      { href: "/campaigns", label: "BPO Campaigns", icon: Headphones, permission: "campaigns:read" },
+      { href: "/campaigns/agents", label: "Agents", icon: UserCheck, permission: "agents:read" as const },
+      { href: "/campaigns/teams", label: "Teams", icon: Users, permission: "agents:read" as const },
+      { href: "/campaigns/activities", label: "Activity Log", icon: Target, permission: "ops:activity:all" as const },
+      { href: "/campaigns/escalations", label: "Escalations", icon: Zap, permission: "campaigns:read" },
+      { href: "/campaigns/reports", label: "Ops Reports", icon: BarChart3, permission: "ops:reports" as const },
       { href: "/dashboard/solar", label: "Solar Portal", icon: Sun, permission: "solar:read" },
-      { href: "/dashboard/employees", label: "Workforce", icon: Users, permission: "employees:read" },
-      { href: "/dashboard/employees/onboarding", label: "Onboarding", icon: UserCheck, permission: "onboarding:manage" as const },
-      { href: "/dashboard/employees/directory", label: "Directory", icon: Network, permission: "employees:read" },
-      { href: "/dashboard/employees/departments", label: "Departments", icon: Building2, permission: "departments:manage" as const },
+      { href: "/employees", label: "Workforce", icon: Users, permission: "employees:read" },
+      { href: "/employees/onboarding", label: "Onboarding", icon: UserCheck, permission: "onboarding:manage" as const },
+      { href: "/employees/directory", label: "Directory", icon: Network, permission: "employees:read" },
+      { href: "/employees/departments", label: "Departments", icon: Building2, permission: "departments:manage" as const },
     ],
   },
   {
     label: "Talent",
     items: [
-      { href: "/dashboard/jobs", label: "8Star Talent", icon: Star, permission: "jobs:read" },
-      { href: "/dashboard/jobs/applications", label: "Applications", icon: Users, permission: "applications:read" as const },
-      { href: "/dashboard/jobs/candidates", label: "Talent Pool", icon: UserCheck, permission: "applications:read" as const },
+      { href: "/jobs", label: "8Star Talent", icon: Star, permission: "jobs:read" },
+      { href: "/jobs/applications", label: "Applications", icon: Users, permission: "applications:read" as const },
+      { href: "/jobs/candidates", label: "Talent Pool", icon: UserCheck, permission: "applications:read" as const },
     ],
   },
   {
     label: "Platform",
     items: [
-      { href: "/dashboard/analytics", label: "Analytics", icon: BarChart3, permission: "analytics:read" },
-      { href: "/dashboard/ai", label: "Telecentrix AI", icon: Bot, permission: "ai:use" as const },
-      { href: "/dashboard/cms", label: "Website CMS", icon: Globe, permission: "cms:read" },
+      { href: "/analytics", label: "Analytics", icon: BarChart3, permission: "analytics:read" },
+      { href: "/ai", label: "Telecentrix AI", icon: Bot, permission: "ai:use" as const },
+      { href: "/cms", label: "Website CMS", icon: Globe, permission: "cms:read" },
       { href: "/dashboard/settings/profile", label: "Settings", icon: Settings, permission: null },
     ],
   },
@@ -98,8 +98,7 @@ export function Sidebar() {
               <ul className="space-y-0.5">
                 {visibleItems.map((item) => {
                   const active = pathname === item.href || 
-                    (item.href !== "/dashboard" && pathname.startsWith(item.href.replace("/profile", "") + "/")) ||
-                    pathname.startsWith(item.href + "/");
+                    (item.href !== "/dashboard" && pathname.startsWith(item.href + "/"));
                   return (
                     <li key={item.href}>
                       <Link

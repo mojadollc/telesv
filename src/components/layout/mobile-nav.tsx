@@ -13,13 +13,13 @@ import {
 
 const ALL_NAV = [
   { href: "/dashboard",              label: "Home",       icon: LayoutDashboard, permission: null },
-  { href: "/dashboard/crm",          label: "CRM",        icon: Building2,       permission: "leads:read" },
-  { href: "/dashboard/appointments", label: "Book",       icon: Calendar,        permission: "appointments:read" },
-  { href: "/dashboard/campaigns",    label: "Ops",        icon: Headphones,      permission: "campaigns:read" },
-  { href: "/dashboard/jobs",         label: "Talent",     icon: Star,            permission: "jobs:read" },
-  { href: "/dashboard/employees",    label: "People",     icon: Users,           permission: "employees:read" },
+  { href: "/crm",          label: "CRM",        icon: Building2,       permission: "leads:read" },
+  { href: "/appointments", label: "Book",       icon: Calendar,        permission: "appointments:read" },
+  { href: "/campaigns",    label: "Ops",        icon: Headphones,      permission: "campaigns:read" },
+  { href: "/jobs",         label: "Talent",     icon: Star,            permission: "jobs:read" },
+  { href: "/employees",    label: "People",     icon: Users,           permission: "employees:read" },
   { href: "/dashboard/solar",        label: "Solar",      icon: Sun,             permission: "solar:read" },
-  { href: "/dashboard/analytics",    label: "Reports",    icon: BarChart3,       permission: "analytics:read" },
+  { href: "/analytics",    label: "Reports",    icon: BarChart3,       permission: "analytics:read" },
 ] as const;
 
 export function MobileNav() {
