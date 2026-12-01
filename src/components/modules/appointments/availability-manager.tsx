@@ -125,7 +125,7 @@ export function AvailabilityManager({ availability: initial, blocks: initialBloc
 
   return (
     <div>
-      <PageHeader title="Availability" subtitle="Configure your working hours, blocked dates and calendar sync." backHref="/dashboard/appointments" />
+      <PageHeader title="Availability" subtitle="Configure your working hours, blocked dates and calendar sync." backHref="/appointments" />
 
       {gcalStatus === "connected" && (
         <div className="mb-4 bg-green-50 border border-green-200 text-green-700 text-sm rounded-lg px-4 py-3 flex items-center gap-2">

@@ -39,7 +39,7 @@ export function NewJobButton() {
       if (!res.ok) throw new Error((await res.json()).error?.message ?? "Failed");
       const job = await res.json();
       setOpen(false);
-      router.push(`/dashboard/jobs/${job.id}`);
+      router.push(`/jobs/${job.id}`);
       router.refresh();
     } catch (err: any) {
       setError(err.message);

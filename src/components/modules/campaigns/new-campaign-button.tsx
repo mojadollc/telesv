@@ -29,7 +29,7 @@ export function NewCampaignButton() {
       toast({ title: "Campaign created", description: `${campaign.refNumber} created.` });
       setOpen(false);
       router.refresh();
-      router.push(`/dashboard/campaigns/${campaign.id}`);
+      router.push(`/campaigns/${campaign.id}`);
     } catch {
       toast({ title: "Error", description: "Failed to create campaign.", variant: "destructive" });
     } finally {

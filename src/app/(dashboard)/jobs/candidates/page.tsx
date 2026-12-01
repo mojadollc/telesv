@@ -29,7 +29,7 @@ export default async function CandidatesPage() {
 
   return (
     <div>
-      <PageHeader title="Talent Pool" subtitle="All candidates who have applied to your job postings." backHref="/dashboard/jobs" />
+      <PageHeader title="Talent Pool" subtitle="All candidates who have applied to your job postings." backHref="/jobs" />
       <TalentPoolClient candidates={candidates as any} />
     </div>
   );

@@ -25,7 +25,7 @@ export function OnboardingOverviewClient({ employees }: Props) {
         return (
           <Link
             key={emp.id}
-            href={`/dashboard/employees/${emp.id}?tab=onboarding`}
+            href={`/employees/${emp.id}?tab=onboarding`}
             className="block bg-white rounded-xl border border-gray-100 p-5 hover:border-brand-secondary hover:shadow-sm transition-all"
           >
             <div className="flex items-start justify-between gap-4">

@@ -41,7 +41,7 @@ export default async function JobDetailPage({ params }: Props) {
       <PageHeader
         title={job.title}
         subtitle={`${job.refNumber} · ${job.category.replace(/_/g, " ")}`}
-        backHref="/dashboard/jobs"
+        backHref="/jobs"
       />
       <JobDetailClient job={job as any} />
     </div>

@@ -89,7 +89,7 @@ export function TalentDashboardClient({ jobs, applications, interviews }: {
                         </span>
                       </td>
                       <td className="py-2.5 px-3">
-                        <Link href={`/dashboard/jobs/${job.id}`}>
+                        <Link href={`/jobs/${job.id}`}>
                           <Button variant="ghost" size="icon" className="h-7 w-7"><Eye className="w-3.5 h-3.5" /></Button>
                         </Link>
                       </td>
@@ -152,7 +152,7 @@ export function TalentDashboardClient({ jobs, applications, interviews }: {
                         </span>
                       </td>
                       <td className="py-2.5 px-3">
-                        <Link href={`/dashboard/jobs/applications/${app.id}`}>
+                        <Link href={`/jobs/applications/${app.id}`}>
                           <Button variant="ghost" size="icon" className="h-7 w-7"><Eye className="w-3.5 h-3.5" /></Button>
                         </Link>
                       </td>

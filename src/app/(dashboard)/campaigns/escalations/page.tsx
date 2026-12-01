@@ -19,7 +19,7 @@ export default async function EscalationsPage() {
       <PageHeader
         title="Escalations"
         subtitle="Review and resolve agent-raised escalations"
-        backHref="/dashboard/campaigns"
+        backHref="/campaigns"
       />
       <EscalationsClient escalations={escalations as any} />
     </div>

@@ -16,7 +16,7 @@ export default async function OpsReportsPage() {
       <PageHeader
         title="Operations Reports"
         subtitle="Daily, weekly and monthly performance reports based on recorded activity data"
-        backHref="/dashboard/campaigns"
+        backHref="/campaigns"
       />
       <OpsReportsClient campaigns={campaigns} agents={agents} />
     </div>

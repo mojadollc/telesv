@@ -26,7 +26,7 @@ export default async function ApplicationsPage() {
 
   return (
     <div>
-      <PageHeader title="Applications" subtitle="All candidate applications across all job postings." backHref="/dashboard/jobs" />
+      <PageHeader title="Applications" subtitle="All candidate applications across all job postings." backHref="/jobs" />
       <ApplicationsListClient applications={applications as any} />
     </div>
   );

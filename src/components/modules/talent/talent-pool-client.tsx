@@ -85,7 +85,7 @@ export function TalentPoolClient({ candidates }: { candidates: any[] }) {
                     <span className={`inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-medium ${APPLICATION_STATUS_COLORS[latestApp.status as keyof typeof APPLICATION_STATUS_COLORS]}`}>
                       {APPLICATION_STATUS_LABELS[latestApp.status as keyof typeof APPLICATION_STATUS_LABELS]}
                     </span>
-                    <Link href={`/dashboard/jobs/applications/${latestApp.id}`}>
+                    <Link href={`/jobs/applications/${latestApp.id}`}>
                       <Button variant="ghost" size="icon" className="h-6 w-6"><Eye className="w-3 h-3" /></Button>
                     </Link>
                   </div>

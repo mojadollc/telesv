@@ -39,11 +39,11 @@ export function CampaignsDashboardClient({ campaigns, statusMap }: Props) {
       {/* Quick links */}
       <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
         {[
-          { href: "/dashboard/campaigns/agents", label: "Agents" },
-          { href: "/dashboard/campaigns/teams", label: "Teams" },
-          { href: "/dashboard/campaigns/activities", label: "Activity Log" },
-          { href: "/dashboard/campaigns/escalations", label: "Escalations" },
-          { href: "/dashboard/campaigns/reports", label: "Reports" },
+          { href: "/campaigns/agents", label: "Agents" },
+          { href: "/campaigns/teams", label: "Teams" },
+          { href: "/campaigns/activities", label: "Activity Log" },
+          { href: "/campaigns/escalations", label: "Escalations" },
+          { href: "/campaigns/reports", label: "Reports" },
         ].map((l) => (
           <Link key={l.href} href={l.href} className="flex items-center justify-between p-3 bg-white rounded-xl border border-gray-100 hover:border-brand-secondary hover:shadow-sm transition-all text-sm font-medium text-gray-700">
             {l.label} <ChevronRight className="w-4 h-4 text-gray-400" />
@@ -89,7 +89,7 @@ export function CampaignsDashboardClient({ campaigns, statusMap }: Props) {
                 {filtered.map((c) => (
                   <tr key={c.id} className="hover:bg-gray-50 transition-colors">
                     <td className="py-3 px-3">
-                      <Link href={`/dashboard/campaigns/${c.id}`} className="hover:text-brand-secondary">
+                      <Link href={`/campaigns/${c.id}`} className="hover:text-brand-secondary">
                         <p className="font-medium text-gray-900">{c.name}</p>
                         <p className="text-xs text-gray-400 font-mono">{c.refNumber}</p>
                       </Link>

@@ -25,7 +25,7 @@ export default async function ActivitiesPage() {
       <PageHeader
         title="Activity Log"
         subtitle="All recorded agent activities across campaigns"
-        backHref="/dashboard/campaigns"
+        backHref="/campaigns"
       />
       <ActivitiesLogClient activities={activities as any} campaigns={campaigns} agents={agents} />
     </div>

@@ -45,7 +45,7 @@ export default async function ApplicationDetailPage({ params }: Props) {
       <PageHeader
         title={`${application.candidate.firstName} ${application.candidate.lastName}`}
         subtitle={`${application.refNumber} · ${application.job.title}`}
-        backHref="/dashboard/jobs"
+        backHref="/jobs"
       />
       <ApplicationDetailClient application={application as any} recruiters={recruiters} />
     </div>

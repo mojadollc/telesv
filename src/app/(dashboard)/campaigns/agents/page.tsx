@@ -25,7 +25,7 @@ export default async function AgentsPage() {
       <PageHeader
         title="Agent Management"
         subtitle="Manage agent profiles, assignments and status"
-        backHref="/dashboard/campaigns"
+        backHref="/campaigns"
       />
       <AgentsListClient agents={agents as any} />
     </div>

@@ -25,7 +25,7 @@ export default async function DepartmentsPage() {
       <PageHeader
         title="Departments & Positions"
         subtitle="Manage organisational structure"
-        backHref="/dashboard/employees"
+        backHref="/employees"
       />
       <DepartmentsClient departments={departments as any} employees={employees} />
     </div>

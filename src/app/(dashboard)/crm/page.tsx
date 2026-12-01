@@ -61,10 +61,10 @@ export default async function CRMPage() {
           <p className="page-subtitle">Manage leads, pipeline and client relationships.</p>
         </div>
         <div className="flex gap-2">
-          <Link href="/dashboard/crm/pipeline">
+          <Link href="/crm/pipeline">
             <Button variant="outline" size="sm"><Target className="w-4 h-4 mr-1.5" />Pipeline</Button>
           </Link>
-          <Link href="/dashboard/crm/leads">
+          <Link href="/crm/leads">
             <Button size="sm"><Plus className="w-4 h-4 mr-1.5" />New Lead</Button>
           </Link>
         </div>
@@ -91,7 +91,7 @@ export default async function CRMPage() {
         <div className="lg:col-span-2 bg-white rounded-xl border border-border">
           <div className="flex items-center justify-between px-5 py-4 border-b border-border">
             <h2 className="font-semibold text-brand-primary">Recent Leads</h2>
-            <Link href="/dashboard/crm/leads" className="text-sm text-brand-secondary hover:underline flex items-center gap-1">
+            <Link href="/crm/leads" className="text-sm text-brand-secondary hover:underline flex items-center gap-1">
               View all <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -99,7 +99,7 @@ export default async function CRMPage() {
             {recentLeads.length === 0 ? (
               <p className="text-center py-10 text-sm text-muted-foreground">No leads yet.</p>
             ) : recentLeads.map((lead) => (
-              <Link key={lead.id} href={`/dashboard/crm/leads/${lead.id}`}
+              <Link key={lead.id} href={`/crm/leads/\$\{lead.id\}`}
                 className="flex items-center gap-4 px-5 py-3.5 hover:bg-brand-bg/50 transition-colors">
                 <div className="w-9 h-9 rounded-full bg-brand-primary/10 flex items-center justify-center text-brand-primary font-semibold text-sm shrink-0">
                   {lead.firstName[0]}{lead.lastName[0]}
@@ -129,7 +129,7 @@ export default async function CRMPage() {
             {followUpLeads.length === 0 ? (
               <p className="text-center py-10 text-sm text-muted-foreground">No follow-ups due.</p>
             ) : followUpLeads.map((lead) => (
-              <Link key={lead.id} href={`/dashboard/crm/leads/${lead.id}`}
+              <Link key={lead.id} href={`/crm/leads/\$\{lead.id\}`}
                 className="flex items-center gap-3 px-5 py-3.5 hover:bg-brand-bg/50 transition-colors">
                 <Calendar className="w-4 h-4 text-amber-500 shrink-0" />
                 <div className="flex-1 min-w-0">

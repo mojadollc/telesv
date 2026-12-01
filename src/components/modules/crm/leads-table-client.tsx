@@ -40,7 +40,7 @@ export function LeadsTableClient({ leads, total, page, pageSize, salesReps, sess
       page: String(page),
       ...params,
     });
-    return `/dashboard/crm/leads?${p.toString()}`;
+    return `/crm/leads?${p.toString()}`;
   }
 
   function handleSearch(e: React.FormEvent<HTMLFormElement>) {
@@ -68,7 +68,7 @@ export function LeadsTableClient({ leads, total, page, pageSize, salesReps, sess
           <p className="page-subtitle">{total} lead{total !== 1 ? "s" : ""} total</p>
         </div>
         <div className="flex gap-2">
-          <Link href="/dashboard/crm/pipeline">
+          <Link href="/crm/pipeline">
             <Button variant="outline" size="sm">Kanban View</Button>
           </Link>
           <Button size="sm" onClick={() => setShowForm(true)}>
@@ -106,7 +106,7 @@ export function LeadsTableClient({ leads, total, page, pageSize, salesReps, sess
         </select>
 
         {(filters.search || filters.status || filters.source || filters.priority) && (
-          <Button variant="ghost" size="sm" onClick={() => router.push("/dashboard/crm/leads")}>
+          <Button variant="ghost" size="sm" onClick={() => router.push("/crm/leads")}>
             Clear filters
           </Button>
         )}
@@ -141,7 +141,7 @@ export function LeadsTableClient({ leads, total, page, pageSize, salesReps, sess
                 {leads.map((lead) => (
                   <tr key={lead.id} className="hover:bg-brand-bg/40 transition-colors">
                     <td className="px-4 py-3">
-                      <Link href={`/dashboard/crm/leads/${lead.id}`} className="group">
+                      <Link href={`/crm/leads/${lead.id}`} className="group">
                         <p className="font-medium text-brand-primary group-hover:text-brand-secondary transition-colors">
                           {lead.firstName} {lead.lastName}
                         </p>
@@ -172,7 +172,7 @@ export function LeadsTableClient({ leads, total, page, pageSize, salesReps, sess
                       {lead.followUpDate ? formatDate(lead.followUpDate) : "—"}
                     </td>
                     <td className="px-4 py-3">
-                      <Link href={`/dashboard/crm/leads/${lead.id}`}>
+                      <Link href={`/crm/leads/${lead.id}`}>
                         <Button variant="ghost" size="icon">
                           <ExternalLink className="w-4 h-4" />
                         </Button>

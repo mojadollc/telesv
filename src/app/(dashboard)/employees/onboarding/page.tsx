@@ -21,7 +21,7 @@ export default async function OnboardingPage() {
       <PageHeader
         title="Onboarding Pipeline"
         subtitle="Track new employee onboarding progress"
-        backHref="/dashboard/employees"
+        backHref="/employees"
       />
       <OnboardingOverviewClient employees={employees as any} />
     </div>

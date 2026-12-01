@@ -62,7 +62,7 @@ export function EmployeeDirectoryClient({ employees, departments }: Props) {
               {(emps as any[]).map((emp) => (
                 <Link
                   key={emp.id}
-                  href={`/dashboard/employees/${emp.id}`}
+                  href={`/employees/${emp.id}`}
                   className="bg-white rounded-xl border border-gray-100 p-4 hover:border-brand-secondary hover:shadow-sm transition-all flex items-center gap-3"
                 >
                   <div className="w-10 h-10 rounded-full bg-brand-secondary flex items-center justify-center text-white text-sm font-bold shrink-0">

@@ -38,7 +38,7 @@ export default async function EmployeeDetailPage({ params }: { params: { id: str
       <PageHeader
         title={`${employee.firstName} ${employee.lastName}`}
         subtitle={`${employee.refNumber} · ${EMPLOYEE_STATUS_LABELS[employee.status]}`}
-        backHref="/dashboard/employees"
+        backHref="/employees"
       />
       <EmployeeDetailClient
         employee={employee as any}

@@ -33,7 +33,7 @@ export function NewEmployeeButton({ departments }: Props) {
       toast({ title: "Employee created", description: `${emp.refNumber} created successfully.` });
       setOpen(false);
       router.refresh();
-      router.push(`/dashboard/employees/${emp.id}`);
+      router.push(`/employees/${emp.id}`);
     } catch {
       toast({ title: "Error", description: "Failed to create employee.", variant: "destructive" });
     } finally {

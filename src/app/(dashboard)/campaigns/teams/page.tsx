@@ -34,7 +34,7 @@ export default async function TeamsPage() {
       <PageHeader
         title="Operations Teams"
         subtitle="Manage team structure, leaders and members"
-        backHref="/dashboard/campaigns"
+        backHref="/campaigns"
       />
       <TeamsClient teams={teams as any} agents={agents} campaigns={campaigns} />
     </div>

@@ -46,10 +46,10 @@ export function EmployeesDashboardClient({ employees, statusMap, departments }: 
       {/* Quick links */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         {[
-          { href: "/dashboard/employees/onboarding", label: "Onboarding Pipeline", icon: Clock },
-          { href: "/dashboard/employees/directory", label: "Employee Directory", icon: Users },
-          { href: "/dashboard/employees/departments", label: "Departments", icon: Building2 },
-          { href: "/dashboard/employees?tab=leaves", label: "Leave Requests", icon: UserX },
+          { href: "/employees/onboarding", label: "Onboarding Pipeline", icon: Clock },
+          { href: "/employees/directory", label: "Employee Directory", icon: Users },
+          { href: "/employees/departments", label: "Departments", icon: Building2 },
+          { href: "/employees?tab=leaves", label: "Leave Requests", icon: UserX },
         ].map((link) => (
           <Link
             key={link.href}
@@ -112,7 +112,7 @@ export function EmployeesDashboardClient({ employees, statusMap, departments }: 
                 {filtered.map((emp) => (
                   <tr key={emp.id} className="hover:bg-gray-50 transition-colors">
                     <td className="py-3 px-3">
-                      <Link href={`/dashboard/employees/${emp.id}`} className="hover:text-brand-secondary">
+                      <Link href={`/employees/${emp.id}`} className="hover:text-brand-secondary">
                         <p className="font-medium text-gray-900">{emp.firstName} {emp.lastName}</p>
                         <p className="text-xs text-gray-400 font-mono">{emp.refNumber}</p>
                       </Link>

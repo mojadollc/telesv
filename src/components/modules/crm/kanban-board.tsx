@@ -54,7 +54,7 @@ export function KanbanBoard({ leads: initialLeads, salesReps, currentUserId }: P
           <p className="page-subtitle">{leads.length} active leads</p>
         </div>
         <div className="flex gap-2">
-          <Link href="/dashboard/crm/leads"><Button variant="outline" size="sm">Table View</Button></Link>
+          <Link href="/crm/leads"><Button variant="outline" size="sm">Table View</Button></Link>
           <Button size="sm" onClick={() => setShowForm(true)}><Plus className="w-4 h-4 mr-1.5" />New Lead</Button>
         </div>
       </div>
@@ -113,7 +113,7 @@ export function KanbanBoard({ leads: initialLeads, salesReps, currentUserId }: P
                         <option value="WON">Won</option>
                         <option value="LOST">Lost</option>
                       </select>
-                      <Link href={`/dashboard/crm/leads/${lead.id}`}>
+                      <Link href={`/crm/leads/${lead.id}`}>
                         <button className="text-muted-foreground hover:text-brand-secondary transition-colors">
                           <ExternalLink className="w-3.5 h-3.5" />
                         </button>

@@ -48,7 +48,7 @@ export default async function AppointmentsPage() {
         subtitle="Manage bookings, availability and scheduling."
         actions={
           <>
-            <Link href="/dashboard/appointments/availability">
+            <Link href="/appointments/availability">
               <Button variant="outline" size="sm">Manage Availability</Button>
             </Link>
             <Link href="/book" target="_blank">

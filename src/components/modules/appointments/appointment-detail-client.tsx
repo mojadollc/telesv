@@ -113,7 +113,7 @@ export function AppointmentDetailClient({ appointment: initial, staffList, role 
   async function deleteApt() {
     if (!confirm("Delete this appointment permanently?")) return;
     await fetch(`/api/appointments/${appointment.id}`, { method: "DELETE" });
-    router.push("/dashboard/appointments");
+    router.push("/appointments");
   }
 
   return (
@@ -121,7 +121,7 @@ export function AppointmentDetailClient({ appointment: initial, staffList, role 
       <PageHeader
         title={appointment.refNumber}
         subtitle={BOOKING_TYPE_LABELS[appointment.bookingType]}
-        backHref="/dashboard/appointments"
+        backHref="/appointments"
         actions={
           <>
             <a href={`/book/${appointment.refNumber}`} target="_blank" rel="noopener noreferrer">

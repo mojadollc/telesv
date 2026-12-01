@@ -46,7 +46,7 @@ export default async function CampaignDetailPage({ params }: { params: { id: str
       <PageHeader
         title={campaign.name}
         subtitle={`${campaign.refNumber} · ${CAMPAIGN_STATUS_LABELS[campaign.status]}`}
-        backHref="/dashboard/campaigns"
+        backHref="/campaigns"
       />
       <CampaignDetailClient
         campaign={campaign as any}

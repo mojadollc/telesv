@@ -113,7 +113,7 @@ export function AppointmentsTableClient({ appointments, role }: Props) {
                     </span>
                   </td>
                   <td className="px-4 py-3">
-                    <Link href={`/dashboard/appointments/${apt.id}`}>
+                    <Link href={`/appointments/${apt.id}`}>
                       <Button variant="ghost" size="icon" className="w-7 h-7">
                         <ExternalLink className="w-3.5 h-3.5" />
                       </Button>

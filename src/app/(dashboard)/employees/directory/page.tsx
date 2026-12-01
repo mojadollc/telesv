@@ -25,7 +25,7 @@ export default async function EmployeeDirectoryPage() {
       <PageHeader
         title="Employee Directory"
         subtitle="Active team members across all departments"
-        backHref="/dashboard/employees"
+        backHref="/employees"
       />
       <EmployeeDirectoryClient employees={employees as any} departments={departments} />
     </div>

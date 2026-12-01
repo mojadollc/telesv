@@ -168,7 +168,7 @@ export function LeadDetailClient({ lead: initialLead, salesReps, session }: Prop
     <div className="space-y-5">
       {/* Header */}
       <div className="flex items-start gap-4">
-        <Link href="/dashboard/crm/leads">
+        <Link href="/crm/leads">
           <Button variant="ghost" size="icon"><ArrowLeft className="w-4 h-4" /></Button>
         </Link>
         <div className="flex-1 min-w-0">
