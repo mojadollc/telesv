@@ -1,9 +1,11 @@
+import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 interface LogoProps {
   variant?: "default" | "light" | "dark" | "icon-only";
   size?: "sm" | "md" | "lg";
   className?: string;
+  href?: string;
 }
 
 const sizeMap = {
@@ -12,13 +14,13 @@ const sizeMap = {
   lg: { icon: "w-12 h-12", iconText: "text-sm", name: "text-xl", sub: "text-xs" },
 };
 
-export function Logo({ variant = "default", size = "md", className }: LogoProps) {
+export function Logo({ variant = "default", size = "md", className, href = "/home" }: LogoProps) {
   const s = sizeMap[size];
   const isLight = variant === "light";
   const isDark = variant === "dark";
 
   return (
-    <div className={cn("flex items-center gap-2.5 select-none", className)}>
+    <Link href={href} className={cn("flex items-center gap-2.5 select-none", className)}>
       {/* Icon mark */}
       <div
         className={cn(
@@ -71,14 +73,14 @@ export function Logo({ variant = "default", size = "md", className }: LogoProps)
           </span>
         </div>
       )}
-    </div>
+    </Link>
   );
 }
 
 // Sidebar variant — used inside the dark sidebar
-export function SidebarLogo() {
+export function SidebarLogo({ href = "/home" }: { href?: string }) {
   return (
-    <div className="flex items-center gap-3 select-none">
+    <Link href={href} className="flex items-center gap-3 select-none">
       <div className="w-8 h-8 bg-brand-accent rounded-lg flex items-center justify-center shrink-0 relative overflow-hidden">
         <span className="text-brand-primary font-black text-xs tracking-tighter">TX</span>
         <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-brand-secondary" />
@@ -87,6 +89,6 @@ export function SidebarLogo() {
         <span className="text-white font-bold text-sm tracking-wide leading-none">TELECENTRIX</span>
         <span className="text-white/40 text-[10px] tracking-widest uppercase mt-0.5">Platform</span>
       </div>
-    </div>
+    </Link>
   );
 }
