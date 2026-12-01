@@ -106,6 +106,6 @@ export async function POST(req: NextRequest) {
     logger.error("Failed to send verification email", e)
   );
 
-  logger.info("User registered", { userId: user.id, email: normalizedEmail });
+  logger.info(`User registered: ${user.id} (${normalizedEmail})`);
   return apiSuccess({ message: "Account created. Please check your email to verify your account." }, 201);
 }
