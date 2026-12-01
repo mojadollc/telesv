@@ -32,7 +32,7 @@ const footerLinks = {
 };
 
 export async function SiteFooter() {
-  const settings = await getFooterSettings().catch(() => ({}));
+  const settings = await getFooterSettings().catch(() => ({} as Record<string, any>));
   const social = (settings.social as any) ?? {};
   const contactInfo = (settings.contact_info as any) ?? {};
 
