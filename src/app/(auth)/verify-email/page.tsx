@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { CheckCircle2, XCircle, Loader2 } from "lucide-react";
 
-export default function VerifyEmailPage() {
+function VerifyEmailContent() {
   const searchParams = useSearchParams();
   const token = searchParams.get("token");
   const [status, setStatus] = useState<"loading" | "success" | "error">("loading");
@@ -14,7 +14,6 @@ export default function VerifyEmailPage() {
 
   useEffect(() => {
     if (!token) { setStatus("error"); setMessage("Missing verification token."); return; }
-
     fetch(`/api/auth/verify-email?token=${token}`)
       .then((r) => r.json())
       .then((d) => {
@@ -54,4 +53,8 @@ export default function VerifyEmailPage() {
       )}
     </div>
   );
+}
+
+export default function VerifyEmailPage() {
+  return <Suspense><VerifyEmailContent /></Suspense>;
 }

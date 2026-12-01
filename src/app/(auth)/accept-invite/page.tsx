@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Loader2, CheckCircle2, XCircle } from "lucide-react";
 
-export default function AcceptInvitePage() {
+function AcceptInviteContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const token = searchParams.get("token");
@@ -16,7 +16,6 @@ export default function AcceptInvitePage() {
 
   useEffect(() => {
     if (!token) { setStatus("invalid"); setError("Missing invitation token."); return; }
-
     fetch(`/api/invitations/accept?token=${token}`)
       .then((r) => r.json())
       .then((d) => {
@@ -54,23 +53,20 @@ export default function AcceptInvitePage() {
         <div className="w-16 h-16 rounded-full bg-brand-secondary/10 flex items-center justify-center mx-auto mb-4">
           <CheckCircle2 className="w-8 h-8 text-brand-secondary" />
         </div>
-        <h1 className="text-2xl font-bold text-brand-primary">You're invited!</h1>
+        <h1 className="text-2xl font-bold text-brand-primary">You&apos;re invited!</h1>
         <p className="text-muted-foreground mt-2">
           Join <strong>{invite?.organization.name}</strong> as{" "}
           <strong>{invite?.role.replace(/_/g, " ")}</strong>
         </p>
       </div>
-
       <div className="rounded-lg bg-brand-bg border border-border p-4 text-sm space-y-1">
         <p><span className="text-muted-foreground">Email:</span> <strong>{invite?.email}</strong></p>
         <p><span className="text-muted-foreground">Organization:</span> <strong>{invite?.organization.name}</strong></p>
         <p><span className="text-muted-foreground">Role:</span> <strong>{invite?.role.replace(/_/g, " ")}</strong></p>
       </div>
-
       <div className="space-y-3">
-        <Button className="w-full" size="lg"
-          onClick={() => router.push(`/register?token=${token}`)}>
-          Create account & accept
+        <Button className="w-full" size="lg" onClick={() => router.push(`/register?token=${token}`)}>
+          Create account &amp; accept
         </Button>
         <Button variant="outline" className="w-full"
           onClick={() => router.push(`/login?callbackUrl=/accept-invite?token=${token}`)}>
@@ -79,4 +75,8 @@ export default function AcceptInvitePage() {
       </div>
     </div>
   );
+}
+
+export default function AcceptInvitePage() {
+  return <Suspense><AcceptInviteContent /></Suspense>;
 }

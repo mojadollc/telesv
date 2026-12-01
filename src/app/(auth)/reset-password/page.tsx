@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -17,7 +17,7 @@ function PasswordRule({ met, label }: { met: boolean; label: string }) {
   );
 }
 
-export default function ResetPasswordPage() {
+function ResetPasswordForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const token = searchParams.get("token") ?? "";
@@ -40,23 +40,15 @@ export default function ResetPasswordPage() {
     e.preventDefault();
     if (password !== confirmPassword) { setError("Passwords do not match."); return; }
     if (!token) { setError("Invalid reset link."); return; }
-
     setLoading(true);
     setError("");
-
     const res = await fetch("/api/auth/reset-password", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ token, password, confirmPassword }),
     });
     const data = await res.json();
-
-    if (!res.ok) {
-      setError(data.error ?? "Failed to reset password.");
-      setLoading(false);
-      return;
-    }
-
+    if (!res.ok) { setError(data.error ?? "Failed to reset password."); setLoading(false); return; }
     setSuccess(true);
     setTimeout(() => router.push("/login"), 2000);
   }
@@ -88,7 +80,6 @@ export default function ResetPasswordPage() {
         <h1 className="text-2xl font-bold text-brand-primary">Reset your password</h1>
         <p className="text-muted-foreground mt-1">Choose a strong new password.</p>
       </div>
-
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="space-y-2">
           <Label htmlFor="password">New password</Label>
@@ -112,7 +103,6 @@ export default function ResetPasswordPage() {
             </div>
           )}
         </div>
-
         <div className="space-y-2">
           <Label htmlFor="confirmPassword">Confirm new password</Label>
           <Input
@@ -121,11 +111,9 @@ export default function ResetPasswordPage() {
             value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)}
           />
         </div>
-
         {error && (
           <div className="rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-600">{error}</div>
         )}
-
         <Button type="submit" className="w-full" size="lg"
           disabled={loading || !Object.values(rules).every(Boolean)}>
           {loading ? <><Loader2 className="w-4 h-4 animate-spin" /> Resetting...</> : "Reset password"}
@@ -133,4 +121,8 @@ export default function ResetPasswordPage() {
       </form>
     </div>
   );
+}
+
+export default function ResetPasswordPage() {
+  return <Suspense><ResetPasswordForm /></Suspense>;
 }
