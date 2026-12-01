@@ -63,12 +63,12 @@ function log(level: LogLevel, message: string, context?: string, data?: unknown)
 }
 
 export const logger = {
-  debug: (message: string, context?: string, data?: unknown) =>
-    log("debug", message, context, data),
-  info: (message: string, context?: string, data?: unknown) =>
-    log("info", message, context, data),
-  warn: (message: string, context?: string, data?: unknown) =>
-    log("warn", message, context, data),
-  error: (message: string, context?: string, data?: unknown) =>
-    log("error", message, context, data),
+  debug: (message: string, context?: string | unknown, data?: unknown) =>
+    log("debug", message, typeof context === "string" ? context : undefined, typeof context === "string" ? data : context),
+  info: (message: string, context?: string | unknown, data?: unknown) =>
+    log("info", message, typeof context === "string" ? context : undefined, typeof context === "string" ? data : context),
+  warn: (message: string, context?: string | unknown, data?: unknown) =>
+    log("warn", message, typeof context === "string" ? context : undefined, typeof context === "string" ? data : context),
+  error: (message: string, context?: string | unknown, data?: unknown) =>
+    log("error", message, typeof context === "string" ? context : undefined, typeof context === "string" ? data : context),
 };
